@@ -1,0 +1,1 @@
+{"description":"BriefLens Hybrid — AI brief reader (Firebase AI Logic hybrid inference) with a deterministic fact-checker. Entry for Google #BuildHybridAI 2026.","license":"Apache-2.0","name":"brieflens-hybrid","private":true,"scripts":{"serve":"python3 -m http.server 8080","test":"node tests/run-tests.mjs"},"version":"0.1.0","dependencies":{"firebase":"^13.4.0"}}

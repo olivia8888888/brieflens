@@ -1,0 +1,83 @@
+PASS  EN: finds ISO date 2027-03-15
+PASS  EN: finds money $2,500
+PASS  EN: finds quantity "6 social"
+PASS  EN: finds spec 1080x1080
+PASS  EN: finds formats PNG/PSD
+PASS  EN: extracts >=3 deliverables
+PASS  EN: extracts requirements
+PASS  EN: complete brief misses nothing critical
+PASS  EN: no false high risks on a clean brief
+PASS  EN: quote items built from deliverables
+PASS  EN: reply draft mentions deliverables
+PASS  EN: markdown report renders
+PASS  ZH: finds quantity 3 条视频
+PASS  ZH: finds relative deadline 两周内
+PASS  ZH: finds spec 1080×1920
+PASS  ZH: finds format MP4
+PASS  ZH: flags missing budget
+PASS  ZH: flags missing payment terms
+PASS  ZH: flags missing revisions
+PASS  ZH: flags missing rights
+PASS  ZH: deadline NOT flagged (relative counts)
+PASS  ZH: reply draft asks about budget
+PASS  RISK: unlimited revisions flagged high
+PASS  RISK: pay-in-exposure flagged high
+PASS  RISK: free trial work flagged
+PASS  RISK: buyout without budget flagged
+PASS  RISK: open-ended 等等 flagged
+PASS  RISK: missing deadline flagged
+PASS  RISK: missing quantity flagged
+PASS  RISK: missing specs flagged
+PASS  EDGE: empty input does not crash and is flagged empty
+PASS  EDGE: junk input returns structured result
+PASS  SCHEMA: is a plain JSON schema object
+PASS  SCHEMA: required core fields present
+PASS  PROMPT: embeds the brief text
+PASS  PROMPT: demands JSON-only output
+PASS  PROMPT: forbids inventing facts
+PASS  PROMPT: short brief not truncated
+PASS  PROMPT: long brief truncated at cap and flagged
+PASS  PARSE: valid JSON parses
+PASS  PARSE: risk level normalized to lowercase enum
+PASS  PARSE: fenced JSON parses
+PASS  PARSE: JSON embedded in prose parses
+PASS  PARSE: garbage returns null (never a fake empty result)
+PASS  PARSE: empty string returns null
+PASS  PARSE: missing arrays default to []
+PASS  VAL: faithful AI deadline confirmed
+PASS  VAL: faithful AI budget confirmed
+PASS  VAL: faithful AI quantities confirmed
+PASS  VAL: faithful AI has zero conflicts
+PASS  VAL: deliverable coverage note present
+PASS  VAL: invented date flagged as conflict
+PASS  VAL: invented budget flagged as conflict
+PASS  VAL: invented quantity flagged as conflict
+PASS  VAL: hallucination summary counts 3 conflicts
+PASS  VAL: verbatim deadline phrase is unverified, not conflict
+PASS  VAL: amount-less budget is unverified
+PASS  VAL: null AI output is skipped, never crashes
+PASS  VAL: AI reporting no facts yields notes, zero checks
+PASS  CFG: shipped placeholder is NOT configured (=> engine-only, no AI)
+PASS  CFG: null config is not configured
+PASS  CFG: partial config is not configured
+PASS  CFG: complete config is configured
+PASS  INT fixture 1: an AI echoing the engine produces zero conflicts
+PASS  INT fixture 2: an AI echoing the engine produces zero conflicts
+PASS  INT fixture 3: an AI echoing the engine produces zero conflicts
+PASS  API: ai-client uses documented getAI
+PASS  API: ai-client uses documented GoogleAIBackend
+PASS  API: ai-client uses documented getGenerativeModel
+PASS  API: ai-client uses documented InferenceMode.PREFER_ON_DEVICE
+PASS  API: ai-client uses documented InferenceMode.ONLY_IN_CLOUD
+PASS  API: ai-client uses documented initializeDeviceModel
+PASS  API: ai-client uses documented inferenceSource
+PASS  API: ai-client uses documented responseSchema
+PASS  API: ai-client uses documented responseConstraint
+PASS  API: ai-client uses documented initializeAppCheck
+PASS  API: ai-client uses documented ReCaptchaEnterpriseProvider
+PASS  API: ai-client uses documented FIREBASE_APPCHECK_DEBUG_TOKEN
+PASS  API: ai-client never hardcodes a Firebase config
+PASS  API: index.html import map pins SDK 12.5.0
+PASS  CFG: config file carries the 2026-11-23 fill-in marker
+
+==== 81 passed, 0 failed ====

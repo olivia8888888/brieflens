@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.local
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.DS_Store
+# App Check debug tokens are secrets — never commit a real one.
+*debug-token*
