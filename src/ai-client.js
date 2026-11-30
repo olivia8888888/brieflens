@@ -19,7 +19,7 @@
  * runs on the rule engine alone — no AI output is ever fabricated.
  */
 import { initializeApp } from 'firebase/app';
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
+import { initializeAppCheck, ReCaptchaEnterpriseProvider, CustomProvider } from 'firebase/app-check';
 import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode } from 'firebase/ai';
 
 let cachedApp = null;
@@ -36,6 +36,14 @@ function ensureApp(config, appCheckSiteKey) {
   //    guide). The debug token printed to the dev console must be registered
   //    once in the Firebase console (Security > App Check > Manage debug
   //    tokens) for cloud calls from localhost to be accepted.
+  //    In debug mode the SDK exchanges the debug token directly and never
+  //    calls the attestation provider, so the debug branch uses a
+  //    CustomProvider that must never be invoked. Do NOT pass a
+  //    ReCaptchaEnterpriseProvider with an empty site key here: its
+  //    initialize() eagerly loads the reCAPTCHA script, which throws
+  //    "Missing required parameters: sitekey" into the console on every run
+  //    (seen 2026-12-01; the cloud call itself was unaffected, the error was
+  //    console noise from the provider's eager init).
   if (appCheckSiteKey) {
     initializeAppCheck(app, {
       provider: new ReCaptchaEnterpriseProvider(appCheckSiteKey),
@@ -44,7 +52,11 @@ function ensureApp(config, appCheckSiteKey) {
   } else {
     self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
     initializeAppCheck(app, {
-      provider: new ReCaptchaEnterpriseProvider(''),
+      provider: new CustomProvider({
+        getToken: () => {
+          throw new Error('App Check is using the debug token on localhost; this provider must never be called.');
+        }
+      }),
       isTokenAutoRefreshEnabled: true
     });
   }
@@ -73,7 +85,12 @@ async function runOnce(app, schemaModule, briefText, modeKey, onProgress) {
   const model = getGenerativeModel(ai, {
     mode: modeKey === 'cloud-only' ? InferenceMode.ONLY_IN_CLOUD : InferenceMode.PREFER_ON_DEVICE,
     inCloudParams: {
-      // No explicit model: the SDK's default cloud fallback model applies.
+      // `model` is REQUIRED here: the SDK only applies its default cloud
+      // model when inCloudParams is omitted entirely; once the object is
+      // present without `model`, getGenerativeModel throws AI/no-model
+      // ("Must provide a model name") — seen 2026-12-01. Use the SDK's own
+      // default for hybrid inference (DEFAULT_HYBRID_IN_CLOUD_MODEL).
+      model: 'gemini-3.5-flash-lite',
       generationConfig: {
         responseMimeType: 'application/json',
         responseSchema: schemaModule.BRIEF_SCHEMA
@@ -81,8 +98,8 @@ async function runOnce(app, schemaModule, briefText, modeKey, onProgress) {
     },
     onDeviceParams: {
       createOptions: {
-        expectedInputs: [{ type: 'text', languages: ['en', 'zh'] }],
-        expectedOutputs: [{ type: 'text', languages: ['en', 'zh'] }]
+        expectedInputs: [{ type: 'text', languages: ['en'] }],
+        expectedOutputs: [{ type: 'text', languages: ['en'] }]
       },
       promptOptions: {
         responseConstraint: schemaModule.BRIEF_SCHEMA

@@ -171,7 +171,7 @@ const aiClient = readFileSync(join(root, 'src', 'ai-client.js'), 'utf8');
 });
 check('API: ai-client never hardcodes a Firebase config', !/apiKey:\s*"AIza/.test(aiClient));
 const indexHtml = readFileSync(join(root, 'index.html'), 'utf8');
-check('API: index.html import map pins SDK 12.5.0', indexHtml.includes('firebasejs/12.5.0/firebase-ai.js') && indexHtml.includes('firebasejs/12.5.0/firebase-app.js'));
+check('API: index.html import map pins SDK 13.4.0', indexHtml.includes('firebasejs/13.4.0/firebase-ai.js') && indexHtml.includes('firebasejs/13.4.0/firebase-app.js'));
 const configJs = readFileSync(join(root, 'src', 'firebase-config.js'), 'utf8');
 check('CFG: config file no longer carries the 2026-11-23 fill-in marker', !configJs.includes('2026-11-23'));
 
